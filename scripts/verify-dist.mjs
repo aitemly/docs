@@ -84,5 +84,12 @@ assert.ok(assets.length > 0, 'at least one generated stylesheet should exist')
 const styles = assets.map((file) => read(`assets/${file}`)).join('\n')
 assert.match(styles, /@media[^{]*max-width:\s*768px/, 'mobile styles should be generated')
 assert.ok(styles.includes('.vp-home-particles'), 'particle layering styles should be generated')
+const eyebrowRule = styles.match(/\.home-eyebrow\{[^}]*\}/)
+assert.ok(eyebrowRule, 'the home eyebrow style should be generated')
+assert.match(
+  eyebrowRule[0],
+  /color:var\(--vp-c-text-2\)/,
+  'small home labels should use the higher-contrast secondary text color',
+)
 
 console.log(`Static site checks passed: ${requiredFiles.length} required files, ${homePostCount} home posts, ${journalPostCount} journal posts.`)
