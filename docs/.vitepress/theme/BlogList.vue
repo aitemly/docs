@@ -1,7 +1,11 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { useRouter, withBase } from 'vitepress'
 import { data as posts } from './posts.data'
+import { limitItems } from './limitItems'
 
+const props = withDefaults(defineProps<{ limit?: number }>(), { limit: 0 })
+const visiblePosts = computed(() => limitItems(posts, props.limit))
 const router = useRouter()
 
 function formatDate(dateStr: string) {
@@ -19,9 +23,9 @@ function navigate(url: string) {
 
 <template>
   <div class="blog-list">
-    <p v-if="posts.length === 0" class="no-posts">暂无文章</p>
+    <p v-if="visiblePosts.length === 0" class="no-posts">暂无文章</p>
     <article
-      v-for="post in posts"
+      v-for="post in visiblePosts"
       :key="post.url"
       class="blog-post"
       @click="navigate(post.url)"
@@ -75,11 +79,15 @@ function navigate(url: string) {
   margin-bottom: 6px;
 }
 
+/* 文章标题是 h2，需要覆盖 .vp-doc h2 的分隔线和上边距 */
 .post-title {
   font-size: 20px;
   font-weight: 600;
   line-height: 1.4;
+  letter-spacing: normal;
   margin: 0 0 8px;
+  padding-top: 0;
+  border-top: 0;
 }
 
 .post-title a {

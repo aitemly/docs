@@ -1,5 +1,13 @@
-# 迭代计划
+---
+title: 页面已迁移
+head:
+  - - meta
+    - http-equiv: refresh
+      content: 0; url=/projects/
+---
 
-本栏目用于展示 Aitemly 的版本规划与迭代计划。
+# 页面已迁移
 
-内容待补充。
+“迭代计划”栏目已调整为项目状态和探索记录，不再维护空白的版本路线图。
+
+[前往项目总览 →](/projects/)
