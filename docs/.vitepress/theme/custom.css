@@ -211,7 +211,123 @@
   opacity: 0.8;
 }
 
+.VPHome .vp-doc.container {
+  box-sizing: border-box;
+  max-width: 1152px;
+  margin: 0 auto;
+  padding: 16px 24px 72px;
+}
+
+.home-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 24px;
+  width: 100%;
+}
+
+.home-project,
+.home-journal {
+  min-width: 0;
+  padding: 28px;
+  border: 1px solid rgba(102, 126, 234, 0.2);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.dark .home-project,
+.dark .home-journal {
+  background: rgba(30, 30, 40, 0.6);
+  border-color: rgba(102, 126, 234, 0.3);
+}
+
+.home-eyebrow {
+  margin: 0 0 8px;
+  color: var(--vp-c-text-3);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.home-section-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.home-section-heading h2 {
+  margin: 0;
+  border: 0;
+  padding: 0;
+  color: var(--vp-c-text-1);
+  font-size: 24px;
+  line-height: 1.3;
+}
+
+.home-status {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-2);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.home-project > p:not(.home-eyebrow),
+.home-journal .post-description {
+  color: var(--vp-c-text-2);
+  line-height: 1.7;
+}
+
+.home-project .home-note {
+  font-size: 14px;
+}
+
+.home-link {
+  display: inline-block;
+  color: var(--vp-c-brand-1);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.home-link:hover {
+  text-decoration: underline;
+}
+
+.home-journal .blog-list {
+  max-width: none;
+  padding: 0;
+}
+
+.home-journal .blog-post {
+  padding: 16px 0;
+}
+
+.home-journal .post-title {
+  font-size: 18px;
+}
+
 @media (max-width: 768px) {
+  .VPHome .vp-doc.container {
+    padding: 0 16px 48px;
+  }
+
+  .home-project,
+  .home-journal {
+    padding: 20px;
+    border-radius: 16px;
+  }
+
+  .home-section-heading h2 {
+    font-size: 21px;
+  }
+
   .VPHero .name {
     font-size: 2.5rem !important;
   }

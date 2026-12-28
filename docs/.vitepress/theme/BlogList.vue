@@ -1,7 +1,11 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { useRouter, withBase } from 'vitepress'
 import { data as posts } from './posts.data'
+import { limitItems } from './limitItems'
 
+const props = withDefaults(defineProps<{ limit?: number }>(), { limit: 0 })
+const visiblePosts = computed(() => limitItems(posts, props.limit))
 const router = useRouter()
 
 function formatDate(dateStr: string) {
@@ -19,9 +23,9 @@ function navigate(url: string) {
 
 <template>
   <div class="blog-list">
-    <p v-if="posts.length === 0" class="no-posts">暂无文章</p>
+    <p v-if="visiblePosts.length === 0" class="no-posts">暂无文章</p>
     <article
-      v-for="post in posts"
+      v-for="post in visiblePosts"
       :key="post.url"
       class="blog-post"
       @click="navigate(post.url)"

@@ -1,19 +1,11 @@
 import assert from 'node:assert/strict'
-import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { before, test } from 'node:test'
+import { test } from 'node:test'
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)))
 const dist = join(root, 'docs', '.vitepress', 'dist')
-
-before(() => {
-  execFileSync('pnpm', ['run', 'docs:build'], {
-    cwd: root,
-    stdio: 'pipe',
-  })
-})
 
 function page(path) {
   return readFileSync(join(dist, path), 'utf8')

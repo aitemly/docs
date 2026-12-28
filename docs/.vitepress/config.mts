@@ -1,40 +1,26 @@
 import { defineConfig } from 'vitepress'
 
 export default defineConfig({
-  title: 'Aitemly Docs',
-  description: 'Aitemly project documentation — design, features, and iteration roadmap',
+  lang: 'zh-CN',
+  title: 'Aitemly',
+  description: 'Aitemly 的长期愿景、独立项目与公开探索日志',
   base: '/',
   themeConfig: {
     nav: [
       { text: '首页', link: '/' },
-      { text: '设计', link: '/design/' },
-      { text: '功能', link: '/guide/' },
-      { text: '博客', link: '/blog/' },
-      { text: '迭代计划', link: '/roadmap/' },
+      { text: '项目', link: '/projects/' },
+      { text: '探索日志', link: '/blog/' },
+      { text: '关于', link: '/about/' },
     ],
     sidebar: {
-      '/design/': [
+      '/projects/': [
         {
-          text: '设计',
-          items: [{ text: '概述', link: '/design/' }],
-        },
-      ],
-      '/guide/': [
-        {
-          text: '功能',
-          items: [{ text: '概述', link: '/guide/' }],
-        },
-      ],
-      '/blog/': [
-        {
-          text: '博客',
-          items: [{ text: '概述', link: '/blog/' }],
-        },
-      ],
-      '/roadmap/': [
-        {
-          text: '迭代计划',
-          items: [{ text: '概述', link: '/roadmap/' }],
+          text: '项目',
+          items: [
+            { text: '项目总览', link: '/projects/' },
+            { text: 'IMS · 货品管理', link: '/projects/ims/' },
+            { text: 'IMS 架构与验证', link: '/projects/ims/architecture' },
+          ],
         },
       ],
     },
