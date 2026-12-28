@@ -79,11 +79,15 @@ function navigate(url: string) {
   margin-bottom: 6px;
 }
 
+/* 文章标题是 h2，需要覆盖 .vp-doc h2 的分隔线和上边距 */
 .post-title {
   font-size: 20px;
   font-weight: 600;
   line-height: 1.4;
+  letter-spacing: normal;
   margin: 0 0 8px;
+  padding-top: 0;
+  border-top: 0;
 }
 
 .post-title a {

@@ -5,7 +5,7 @@ description: IMS 是一个独立的货品管理 PoC，验证结构化商品数�
 
 # IMS · 货品管理
 
-**PoC · 进行中**
+<span class="status-badge">PoC · 进行中</span>
 
 IMS 的用户侧应用名为“货品管理”，由 `ims-desktop` 桌面应用和可选的 `ims-service` 自建远端服务组成。它从具体的货品、颜色与库存管理问题出发，是一个可以独立理解和验证的项目。
 

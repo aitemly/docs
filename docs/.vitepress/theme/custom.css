@@ -78,10 +78,11 @@
 
 .VPHero .tagline {
   font-size: 1.2rem;
-  color: var(--vp-c-text-3);
-  max-width: 500px;
+  color: var(--vp-c-text-2);
+  max-width: 560px;
   margin: 0;
   text-align: left;
+  text-wrap: pretty;
 }
 
 .VPButton.medium.brand {
@@ -221,6 +222,7 @@
 .home-content {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  align-items: start;
   gap: 24px;
   width: 100%;
 }
@@ -268,7 +270,9 @@
   line-height: 1.3;
 }
 
-.home-status {
+.home-status,
+.status-badge {
+  display: inline-block;
   flex-shrink: 0;
   padding: 4px 10px;
   border-radius: 999px;
@@ -276,6 +280,9 @@
   color: var(--vp-c-text-2);
   font-size: 12px;
   font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  vertical-align: middle;
 }
 
 .home-project > p:not(.home-eyebrow),
@@ -288,7 +295,8 @@
   font-size: 14px;
 }
 
-.home-link {
+.home-link,
+.vp-doc .home-link {
   display: inline-block;
   color: var(--vp-c-brand-1);
   font-size: 14px;
@@ -296,8 +304,25 @@
   text-decoration: none;
 }
 
-.home-link:hover {
+.home-link:hover,
+.vp-doc .home-link:hover {
   text-decoration: underline;
+}
+
+.home-link:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.VPFeature:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: -2px;
+}
+
+/* 表格里的短标识符不在连字符处断行，列宽不够时由表格自身横向滚动 */
+.vp-doc table code {
+  white-space: nowrap;
 }
 
 .home-journal .blog-list {
@@ -361,6 +386,12 @@
   }
 }
 
+@media (max-width: 640px) {
+  .VPFeatures .items {
+    grid-template-columns: 1fr !important;
+  }
+}
+
 @media (max-width: 480px) {
   .VPFeatures .items {
     gap: 12px !important;
@@ -375,5 +406,21 @@
     height: 48px;
     font-size: 24px;
     border-radius: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .VPButton.medium.brand,
+  .VPFeature,
+  .VPFeature .icon,
+  .VPFeature .link-text-icon,
+  .VPFeature .link-text-value {
+    transition: none;
+  }
+
+  .VPButton.medium.brand:hover,
+  .VPFeature:hover,
+  .VPFeature:hover .icon {
+    transform: none;
   }
 }
