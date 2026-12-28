@@ -54,8 +54,8 @@ test('the home journal section is a rendered list with an all-journal link', () 
 
   assert.ok(match, 'the home journal section should be rendered')
   const section = match[1]
-  assert.match(section, /Aitemly 是什么，我为什么做它/)
-  assert.match(section, /开篇：为什么选择 Agent 驱动的数据处理架构/)
+  const postCount = (section.match(/<article class="blog-post"/g) ?? []).length
+  assert.ok(postCount > 0 && postCount <= 3, 'home should show at most three posts')
   assert.match(section, /href="\/blog\/"/)
   assert.doesNotMatch(section, /&lt;BlogList/)
 })

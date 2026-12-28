@@ -16,6 +16,7 @@ pnpm run docs:dev
 ## 测试、构建与预览
 
 ```bash
+pnpm run docs:verify  # 完整验证：测试、构建与静态产物检查
 pnpm run docs:test    # 构建站点并运行 Node.js 内置测试
 pnpm run docs:build   # 构建静态站点到 docs/.vitepress/dist
 pnpm run docs:preview # 本地预览构建结果
