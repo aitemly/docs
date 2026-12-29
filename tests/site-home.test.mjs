@@ -46,6 +46,15 @@ test('the home page identifies planning and the active IMS PoC', () => {
   assert.match(home, /href="\/about\/"/)
 })
 
+test('the home page is a focused layout without decorative background or feature cards', () => {
+  const home = page('index.html')
+
+  assert.doesNotMatch(home, /vp-home-particles/, 'no particle background on the home page')
+  assert.doesNotMatch(home, /VPFeature/, 'no feature cards on the home page')
+  assert.match(home, /class="VPHero VPHomeHero"/, 'the home page still opens with a hero')
+  assert.match(home, /class="home-sections"/, 'the home page keeps a simple content column')
+})
+
 test('the home journal section is a rendered list with an all-journal link', () => {
   const home = page('index.html')
   const match = home.match(
