@@ -53,6 +53,8 @@ const journal = read('blog/index.html')
 assert.match(home, /规划中/)
 assert.match(ims, /PoC · 进行中/)
 assert.doesNotMatch(home, /&lt;BlogList/)
+assert.doesNotMatch(home, /vp-home-particles/, 'the particle background should be removed')
+assert.doesNotMatch(home, /VPFeature/, 'the feature cards should be removed')
 
 for (const title of [
   'Aitemly 是什么，我为什么做它',
@@ -82,8 +84,10 @@ for (const oldLabel of ['设计', '功能', '迭代计划']) {
 const assets = readdirSync(dist('assets')).filter((file) => file.endsWith('.css'))
 assert.ok(assets.length > 0, 'at least one generated stylesheet should exist')
 const styles = assets.map((file) => read(`assets/${file}`)).join('\n')
+
 assert.match(styles, /@media[^{]*max-width:\s*768px/, 'mobile styles should be generated')
-assert.ok(styles.includes('.vp-home-particles'), 'particle layering styles should be generated')
+assert.ok(!styles.includes('.vp-home-particles'), 'particle styles should no longer be generated')
+
 const eyebrowRule = styles.match(/\.home-eyebrow\{[^}]*\}/)
 assert.ok(eyebrowRule, 'the home eyebrow style should be generated')
 assert.match(
@@ -91,5 +95,16 @@ assert.match(
   /color:var\(--vp-c-text-2\)/,
   'small home labels should use the higher-contrast secondary text color',
 )
+
+// 纸质主题：无渐变装饰、无毛玻璃、无位移动画，且不再打包 Inter 字体
+assert.match(styles, /--vp-font-family-serif:/, 'the serif heading font stack should be defined')
+assert.match(styles, /--vp-c-bg:\s*#faf8f4/i, 'the paper background color should be applied')
+assert.match(styles, /--vp-c-brand-1:\s*#8a3b22/i, 'the single accent color should be applied')
+assert.ok(!styles.includes('backdrop-filter:blur(20px)'), 'no glassmorphism feature cards')
+assert.ok(!styles.includes('radial-gradient'), 'no decorative radial gradients')
+assert.ok(!styles.includes('font-family:Inter'), 'the bundled Inter webfonts should be dropped')
+
+const woffFiles = readdirSync(dist('assets')).filter((file) => file.endsWith('.woff2'))
+assert.equal(woffFiles.length, 0, 'no webfont files should be emitted')
 
 console.log(`Static site checks passed: ${requiredFiles.length} required files, ${homePostCount} home posts, ${journalPostCount} journal posts.`)
