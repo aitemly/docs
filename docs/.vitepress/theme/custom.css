@@ -202,27 +202,42 @@ button:focus-visible,
 
 /* 首页 */
 .VPHome {
+  --home-gutter: 24px;
   margin-bottom: 0;
 }
 
 .VPHome .VPHero {
-  padding: calc(var(--vp-nav-height) + 4.5rem) 24px 3rem;
+  padding: calc(var(--vp-nav-height) + 4.5rem) 0 3rem;
 }
 
 @media (min-width: 640px) {
+  .VPHome {
+    --home-gutter: 48px;
+  }
+
   .VPHome .VPHero {
-    padding: calc(var(--vp-nav-height) + 5rem) 48px 3.5rem;
+    padding: calc(var(--vp-nav-height) + 5rem) 0 3.5rem;
   }
 }
 
 @media (min-width: 960px) {
+  .VPHome {
+    --home-gutter: 64px;
+  }
+
   .VPHome .VPHero {
-    padding: calc(var(--vp-nav-height) + 5rem) 64px 4rem;
+    padding: calc(var(--vp-nav-height) + 5rem) 0 4rem;
   }
 }
 
-.VPHome .VPHero .container {
-  max-width: 960px;
+/* Hero 与下方正文共用同一容器盒模型，保证左右边界一致 */
+.VPHome .VPHero .container,
+.VPHome .vp-doc.container {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(960px + 2 * var(--home-gutter));
+  margin: 0 auto;
+  padding: 0 var(--home-gutter);
 }
 
 .VPHome .VPHero .name {
@@ -265,26 +280,6 @@ button:focus-visible,
 
 .VPHome .VPHomeContent {
   border-top: 1px solid var(--vp-c-divider);
-}
-
-/* 首页正文区块：与文章相同的阅读栏宽 */
-.VPHome .vp-doc.container {
-  box-sizing: border-box;
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 0 24px;
-}
-
-@media (min-width: 640px) {
-  .VPHome .vp-doc.container {
-    padding: 0 48px;
-  }
-}
-
-@media (min-width: 960px) {
-  .VPHome .vp-doc.container {
-    padding: 0 64px;
-  }
 }
 
 .home-sections {
@@ -407,7 +402,7 @@ button:focus-visible,
 
 @media (max-width: 768px) {
   .VPHome .VPHero {
-    padding: calc(var(--vp-nav-height) + 2.5rem) 24px 2rem;
+    padding: calc(var(--vp-nav-height) + 2.5rem) 0 2rem;
   }
 
   .home-sections {
